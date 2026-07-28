@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Receitas da Avó Alice</title>
+<meta name="description" content="O livro de receitas da Avó Alice — para a família.">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#9E2B25">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Avó Alice">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600;1,9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   Receitas da Avó Alice — paleta herdada do livro impresso
+   ============================================================ */
+:root{
+  --papel:    #F6EDD7;
+  --papel-2:  #FBF6EA;
+  --tinta:    #3A2C22;
+  --suave:    #9A8466;
+  --linha:    #DDCDA9;
+  --vermelho: #9E2B25;
+  --vermelho-claro:#B5332C;
+  --verde:    #2F5A3D;
+  --ouro:     #C69A4B;
+  --sombra:   0 1px 2px rgba(58,44,34,.06), 0 8px 24px -12px rgba(58,44,34,.25);
+  --raio:     14px;
+  --safe-b:   env(safe-area-inset-bottom, 0px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:"Newsreader",Georgia,serif;
+  font-size:17px;
+  line-height:1.5;
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* fita xadrez — assinatura visual do livro */
+.gingham{
+  height:10px;flex-shrink:0;
+  background-color:var(--papel-2);
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 7px,rgba(181,51,44,.55) 7px 14px),
+    repeating-linear-gradient(90deg,transparent 0 7px,rgba(181,51,44,.55) 7px 14px);
+  border-bottom:1.5px solid var(--vermelho);
+}
+
+/* ---------- CAPA / ECRÃ INICIAL ---------- */
+#capa{
+  position:fixed;inset:0;z-index:60;
+  background:var(--papel);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:22px;padding:32px;text-align:center;
+  transition:opacity .5s ease,visibility .5s;
+}
+#capa.sai{opacity:0;visibility:hidden}
+#capa img{
+  width:min(58vw,230px);border-radius:10px;
+  box-shadow:0 18px 40px -18px rgba(58,44,34,.65);
+}
+#capa .abrir{
+  font-family:"Newsreader",serif;font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--papel);
+  background:var(--vermelho);padding:13px 30px;border-radius:999px;
+  box-shadow:var(--sombra);
+}
+
+/* ---------- CABEÇALHO ---------- */
+header{
+  position:sticky;top:0;z-index:40;
+  background:var(--papel);
+  border-bottom:1px solid var(--linha);
+}
+.topo{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 18px 12px;
+  max-width:820px;margin:0 auto;
+}
+.marca{
+  font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;
+  font-size:23px;line-height:1;color:var(--vermelho);letter-spacing:-.01em;
+  flex:1;min-width:0;
+}
+.marca small{
+  display:block;font-family:"Newsreader",serif;font-style:normal;font-weight:400;
+  font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--suave);margin-top:5px;
+}
+.btn-icone{
+  width:40px;height:40px;flex-shrink:0;border-radius:50%;
+  display:grid;place-items:center;color:var(--vermelho);
+  border:1px solid var(--linha);background:var(--papel-2);
+  transition:background .15s;
+}
+.btn-icone:active{background:var(--linha)}
+.btn-icone svg{width:19px;height:19px}
+
+/* pesquisa */
+.procura{
+  padding:0 18px 12px;max-width:820px;margin:0 auto;
+  display:none;
+}
+.procura.on{display:block}
+.procura input{
+  width:100%;padding:12px 16px;font:inherit;font-size:16px;
+  background:var(--papel-2);color:var(--tinta);
+  border:1px solid var(--linha);border-radius:999px;outline:none;
+}
+.procura input:focus{border-color:var(--vermelho)}
+.procura input::placeholder{color:var(--suave)}
+
+/* separadores de categoria */
+nav.abas{
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  padding:0 18px 12px;max-width:820px;margin:0 auto;
+}
+nav.abas::-webkit-scrollbar{display:none}
+.aba{
+  flex-shrink:0;padding:8px 15px;border-radius:999px;
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--linha);background:var(--papel-2);color:var(--suave);
+  white-space:nowrap;transition:all .15s;
+}
+.aba.on{background:var(--vermelho);border-color:var(--vermelho);color:var(--papel)}
+
+/* ---------- LISTA ---------- */
+main{max-width:820px;margin:0 auto;padding:20px 18px calc(46px + var(--safe-b))}
+
+.grupo{margin-bottom:34px;scroll-margin-top:150px}
+.grupo h2{
+  font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+  font-size:20px;color:var(--vermelho);
+  display:flex;align-items:center;gap:11px;margin-bottom:14px;
+}
+.grupo h2::after{
+  content:"";flex:1;height:1px;background:var(--linha);
+}
+.grupo h2 .cont{
+  font-family:"Newsreader",serif;font-style:normal;font-weight:400;
+  font-size:11px;letter-spacing:.14em;color:var(--suave);
+}
+
+.cartoes{display:grid;gap:9px}
+@media(min-width:620px){.cartoes{grid-template-columns:1fr 1fr}}
+
+.cartao{
+  display:flex;align-items:center;gap:13px;
+  padding:14px 15px;
+  background:var(--papel-2);
+  border:1px solid var(--linha);border-radius:var(--raio);
+  text-align:left;width:100%;
+  transition:transform .12s,box-shadow .12s;
+}
+.cartao:active{transform:scale(.985)}
+.cartao.pronta{box-shadow:var(--sombra)}
+.cartao.pendente{opacity:.62;border-style:dashed}
+
+.selo{
+  width:36px;height:36px;flex-shrink:0;border-radius:9px;
+  display:grid;place-items:center;
+  background:rgba(158,43,37,.09);color:var(--vermelho);
+}
+.cartao.pendente .selo{background:rgba(154,132,102,.14);color:var(--suave)}
+.selo svg{width:19px;height:19px}
+
+.cartao .txt{flex:1;min-width:0}
+.cartao .nome{
+  font-family:"Fraunces",serif;font-weight:600;font-size:15.5px;
+  line-height:1.25;
+}
+.cartao .sub{
+  font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--suave);margin-top:4px;
+}
+.cartao .seta{color:var(--linha);flex-shrink:0}
+.cartao .seta svg{width:15px;height:15px}
+
+.vazio{
+  text-align:center;padding:56px 20px;color:var(--suave);
+}
+.vazio .caveat{font-family:"Caveat",cursive;font-size:24px;color:var(--suave)}
+
+/* ---------- RECEITA ---------- */
+#receita{
+  position:fixed;inset:0;z-index:50;background:var(--papel);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  visibility:hidden;
+}
+#receita.on{transform:translateX(0);visibility:visible}
+
+.r-topo{
+  position:sticky;top:0;z-index:5;background:var(--papel);
+  border-bottom:1px solid var(--linha);
+  display:flex;align-items:center;gap:6px;padding:11px 14px;
+}
+.r-topo .voltar{
+  display:flex;align-items:center;gap:7px;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vermelho);padding:7px 8px;border-radius:8px;
+}
+.r-topo .voltar svg{width:16px;height:16px}
+.r-corpo{max-width:720px;margin:0 auto;padding:26px 22px calc(60px + var(--safe-b))}
+
+.r-cat{
+  font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--vermelho);margin-bottom:9px;
+}
+.r-nome{
+  font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+  font-size:clamp(29px,7.4vw,40px);line-height:1.03;
+  color:var(--vermelho);margin-bottom:18px;
+}
+.r-meta{
+  display:flex;gap:30px;padding-bottom:18px;
+  border-bottom:1px solid var(--linha);margin-bottom:26px;
+}
+.r-meta span{
+  display:block;font-size:9.5px;letter-spacing:.19em;
+  text-transform:uppercase;color:var(--suave);margin-bottom:3px;
+}
+.r-meta b{font-family:"Fraunces",serif;font-weight:600;font-size:17px}
+
+.r-sec{
+  font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+  font-size:19px;color:var(--vermelho);margin-bottom:14px;
+}
+.r-bloco{margin-bottom:32px}
+
+ul.ing{list-style:none}
+ul.ing li{
+  display:flex;gap:11px;align-items:baseline;
+  padding:10px 0;border-bottom:1px dotted var(--linha);
+  font-size:16px;line-height:1.35;
+}
+ul.ing li:last-child{border-bottom:0}
+ul.ing .qtd{
+  font-family:"Fraunces",serif;font-weight:600;font-size:15px;
+  color:var(--vermelho);white-space:nowrap;flex-shrink:0;
+  min-width:74px;
+}
+/* riscar ingrediente já usado — útil a cozinhar */
+ul.ing li.feito{opacity:.42}
+ul.ing li.feito .txt{text-decoration:line-through}
+
+ol.passos{list-style:none;counter-reset:p}
+ol.passos li{
+  counter-increment:p;position:relative;
+  padding-left:42px;margin-bottom:19px;
+  font-size:16.5px;line-height:1.55;
+}
+ol.passos li::before{
+  content:counter(p);position:absolute;left:0;top:1px;
+  width:27px;height:27px;border-radius:50%;
+  font-family:"Fraunces",serif;font-weight:600;font-size:13px;
+  color:var(--papel);background:var(--vermelho);
+  display:flex;align-items:center;justify-content:center;
+}
+ol.passos li.feito{opacity:.45}
+ol.passos li.feito::before{background:var(--suave)}
+
+.r-nota{
+  padding:16px 18px;border-left:3px solid var(--vermelho);
+  background:rgba(158,43,37,.05);border-radius:3px;
+}
+.r-nota b{
+  display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--vermelho);margin-bottom:5px;font-weight:500;
+}
+.r-nota p{font-family:"Caveat",cursive;font-size:21px;line-height:1.28}
+
+.r-pendente{
+  text-align:center;padding:46px 24px;
+  border:1.5px dashed var(--linha);border-radius:var(--raio);
+  background:var(--papel-2);
+}
+.r-pendente .caveat{
+  font-family:"Caveat",cursive;font-size:25px;color:var(--suave);
+  line-height:1.35;
+}
+.r-pendente .selo-g{
+  width:52px;height:52px;margin:0 auto 16px;border-radius:13px;
+  display:grid;place-items:center;
+  background:rgba(154,132,102,.13);color:var(--suave);
+}
+.r-pendente .selo-g svg{width:26px;height:26px}
+
+.r-rodape{
+  margin-top:36px;padding-top:20px;border-top:1px solid var(--linha);
+  display:flex;justify-content:space-between;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);
+}
+
+/* ---------- AVISOS ---------- */
+.aviso{
+  position:fixed;left:14px;right:14px;
+  bottom:calc(16px + var(--safe-b));z-index:70;
+  max-width:520px;margin:0 auto;
+  background:var(--tinta);color:var(--papel);
+  border-radius:var(--raio);padding:15px 17px;
+  display:flex;align-items:center;gap:13px;
+  box-shadow:0 12px 34px -10px rgba(58,44,34,.6);
+  transform:translateY(160%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+.aviso.on{transform:translateY(0)}
+.aviso p{flex:1;font-size:14px;line-height:1.35}
+.aviso p b{font-family:"Fraunces",serif;font-weight:600;display:block;margin-bottom:2px}
+.aviso .sim{
+  background:var(--papel);color:var(--tinta);
+  padding:9px 15px;border-radius:999px;
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0;
+}
+.aviso .nao{color:rgba(246,237,215,.5);padding:8px;font-size:20px;line-height:1;flex-shrink:0}
+
+/* ---------- INSTALAR / SOBRE ---------- */
+#folha{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(58,44,34,.5);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+#folha.on{opacity:1;visibility:visible}
+.folha-c{
+  background:var(--papel);width:100%;max-width:560px;
+  border-radius:20px 20px 0 0;
+  padding:26px 24px calc(30px + var(--safe-b));
+  max-height:88dvh;overflow-y:auto;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+#folha.on .folha-c{transform:translateY(0)}
+.folha-c h3{
+  font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+  font-size:23px;color:var(--vermelho);margin-bottom:16px;
+}
+.folha-c p{font-size:15.5px;margin-bottom:13px;line-height:1.55}
+.folha-c ol{padding-left:20px;margin-bottom:16px}
+.folha-c ol li{font-size:15px;margin-bottom:9px;line-height:1.5}
+.folha-c .fechar{
+  width:100%;padding:13px;margin-top:8px;
+  background:var(--vermelho);color:var(--papel);border-radius:999px;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+}
+.kbd{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 8px;border-radius:6px;background:var(--papel-2);
+  border:1px solid var(--linha);font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ CAPA ============ -->
+<div id="capa">
+  <img src="capa.jpg" alt="Capa — Receitas da Avó Alice">
+  <button class="abrir" id="btn-abrir">Abrir o livro</button>
+</div>
+
+<!-- ============ CABEÇALHO ============ -->
+<div class="gingham"></div>
+<header>
+  <div class="topo">
+    <div class="marca">
+      Receitas da Avó Alice
+      <small>O livro de família</small>
+    </div>
+    <button class="btn-icone" id="btn-procura" aria-label="Procurar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="btn-icone" id="btn-sobre" aria-label="Sobre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+    </button>
+  </div>
+
+  <div class="procura" id="cx-procura">
+    <input type="search" id="ip-procura" placeholder="Procurar receita ou ingrediente…" autocomplete="off">
+  </div>
+
+  <nav class="abas" id="abas"></nav>
+</header>
+
+<main id="lista"></main>
+
+<!-- ============ RECEITA ============ -->
+<div id="receita">
+  <div class="r-topo">
+    <button class="voltar" id="btn-voltar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+      Voltar
+    </button>
+  </div>
+  <div class="r-corpo" id="r-corpo"></div>
+</div>
+
+<!-- ============ AVISOS ============ -->
+<div class="aviso" id="av-instalar">
+  <p><b>Instalar no telemóvel</b>Fica com um ícone, como uma app.</p>
+  <button class="sim" id="btn-instalar">Instalar</button>
+  <button class="nao" id="btn-instalar-nao" aria-label="Agora não">×</button>
+</div>
+
+<div class="aviso" id="av-atualizar">
+  <p><b>Há receitas novas</b>Toca para atualizar.</p>
+  <button class="sim" id="btn-atualizar">Atualizar</button>
+</div>
+
+<!-- ============ FOLHA (sobre / instalar iOS) ============ -->
+<div id="folha">
+  <div class="folha-c" id="folha-c"></div>
+</div>
+
+<script>
+/* =============================================================
+   ESTADO
+   ============================================================= */
+let DADOS = null;
+let filtro = "todas";
+let termo  = "";
+
+const $  = s => document.querySelector(s);
+const el = (t,c) => { const n=document.createElement(t); if(c) n.className=c; return n; };
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+/* ícones por categoria — desenhados à mão, sem dependências */
+const ICONES = {
+  sopa:      '<path d="M4 11h16a8 8 0 0 1-8 8 8 8 0 0 1-8-8Z"/><path d="M9 7c0-1 1-1.4 1-2.5S9 3 9 3M13 7c0-1 1-1.4 1-2.5S13 3 13 3M17 7c0-1 1-1.4 1-2.5S17 3 17 3"/>',
+  arroz:     '<path d="M3 12h18M5 12a7 7 0 0 1 14 0"/><path d="M4 16h16M6 20h12"/>',
+  peixe:     '<path d="M2 12c3-4.5 6.5-6 10-6s6.5 2.5 8 6c-1.5 3.5-4.5 6-8 6s-7-1.5-10-6Z"/><circle cx="7.5" cy="11" r=".7" fill="currentColor"/><path d="M20 12c1 0 2 1 2 2"/>',
+  carne:     '<path d="M6 4c5 0 9 3.5 9 8s-3 8-7 8-6-3-6-6 2-4 4-4 3 1 3 2.5S11 15 9.5 15"/><path d="M15 5.5c2 0 4 1.5 4 4"/>',
+  sobremesa: '<path d="M5 10a7 7 0 0 1 14 0"/><path d="M3 10h18l-2.2 9a2 2 0 0 1-2 1.6H7.2a2 2 0 0 1-2-1.6Z"/><path d="M12 3v3"/>',
+  vazio:     '<path d="M5 4h11l3 3v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M8 12h8M8 16h5"/>'
+};
+const svg = (d,w=1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+/* =============================================================
+   ARRANQUE
+   ============================================================= */
+async function iniciar(){
+  try{
+    // cache:no-store → apanha sempre a versão mais recente do JSON
+    const r = await fetch("receitas.json", {cache:"no-store"});
+    DADOS = await r.json();
+    localStorage.setItem("receitas-cache", JSON.stringify(DADOS));
+  }catch(e){
+    const c = localStorage.getItem("receitas-cache");
+    if(c) DADOS = JSON.parse(c);
+  }
+  if(!DADOS){ $("#lista").innerHTML = '<div class="vazio"><p class="caveat">Não foi possível carregar as receitas.<br>Verifica a ligação.</p></div>'; return; }
+  desenharAbas();
+  desenharLista();
+  rota();
+}
+
+/* =============================================================
+   ABAS
+   ============================================================= */
+function desenharAbas(){
+  const n = $("#abas");
+  n.innerHTML = "";
+  const cats = [{id:"todas",nome:"Todas"}, ...DADOS.categorias];
+  cats.forEach(c=>{
+    const b = el("button","aba"+(filtro===c.id?" on":""));
+    b.textContent = c.nome.replace(/^Pratos Principais — /,"");
+    b.onclick = ()=>{ filtro=c.id; desenharAbas(); desenharLista(); window.scrollTo({top:0,behavior:"smooth"}); };
+    n.appendChild(b);
+  });
+}
+
+/* =============================================================
+   LISTA
+   ============================================================= */
+function desenharLista(){
+  const main = $("#lista");
+  main.innerHTML = "";
+
+  const t = norm(termo);
+  const corresponde = r => {
+    if(!t) return true;
+    if(norm(r.nome).includes(t)) return true;
+    return (r.ingredientes||[]).some(i=>norm(i.nome).includes(t));
+  };
+
+  const cats = DADOS.categorias
+    .filter(c => filtro==="todas" || c.id===filtro)
+    .sort((a,b)=>a.ordem-b.ordem);
+
+  let total = 0;
+
+  cats.forEach(cat=>{
+    const rs = DADOS.receitas.filter(r=>r.categoria===cat.id && corresponde(r));
+    if(!rs.length) return;
+    total += rs.length;
+
+    // prontas primeiro
+    rs.sort((a,b)=>{
+      const pa = a.estado==="pronta"?0:1, pb = b.estado==="pronta"?0:1;
+      return pa-pb || a.nome.localeCompare(b.nome,"pt");
+    });
+
+    const g = el("section","grupo");
+    const prontas = rs.filter(r=>r.estado==="pronta").length;
+    g.innerHTML = `<h2>${cat.nome}<span class="cont">${prontas}/${rs.length}</span></h2>`;
+
+    const box = el("div","cartoes");
+    rs.forEach(r=>{
+      const pronta = r.estado==="pronta";
+      const b = el("button","cartao "+(pronta?"pronta":"pendente"));
+      b.innerHTML =
+        `<span class="selo">${svg(ICONES[cat.icone]||ICONES.vazio)}</span>
+         <span class="txt">
+           <span class="nome">${r.nome}</span>
+           <span class="sub">${pronta ? (r.tempo? r.tempo+" · ":"")+"Pronta" : "Por transcrever"}</span>
+         </span>
+         <span class="seta">${svg('<path d="m9 6 6 6-6 6"/>',2.2)}</span>`;
+      b.onclick = ()=>{ location.hash = "#/r/"+r.id; };
+      box.appendChild(b);
+    });
+    g.appendChild(box);
+    main.appendChild(g);
+  });
+
+  if(!total){
+    main.innerHTML = `<div class="vazio"><p class="caveat">Não encontrei nada com “${termo}”.<br>Tenta outra palavra.</p></div>`;
+  }
+}
+
+/* =============================================================
+   RECEITA
+   ============================================================= */
+function abrirReceita(id){
+  const r = DADOS.receitas.find(x=>x.id===id);
+  if(!r) return fechar();
+  const cat = DADOS.categorias.find(c=>c.id===r.categoria);
+  const c = $("#r-corpo");
+
+  if(r.estado!=="pronta"){
+    c.innerHTML =
+      `<div class="r-cat">${cat?cat.nome:""}</div>
+       <h1 class="r-nome">${r.nome}</h1>
+       <div class="r-pendente">
+         <div class="selo-g">${svg(ICONES.vazio)}</div>
+         <p class="caveat">Esta receita ainda está no caderno<br>da Avó Alice, à espera de ser<br>passada a limpo.</p>
+       </div>
+       <div class="r-rodape"><span>Receitas da Avó Alice</span><span>Em falta</span></div>`;
+  } else {
+    const meta = [];
+    if(r.tempo)   meta.push(`<div><span>Tempo</span><b>${r.tempo}</b></div>`);
+    if(r.porcoes) meta.push(`<div><span>Porções</span><b>${r.porcoes}</b></div>`);
+    if(r.dificuldade) meta.push(`<div><span>Dificuldade</span><b>${r.dificuldade}</b></div>`);
+
+    c.innerHTML =
+      `<div class="r-cat">${cat?cat.nome:""}</div>
+       <h1 class="r-nome">${r.nome}</h1>
+       ${meta.length?`<div class="r-meta">${meta.join("")}</div>`:""}
+       <div class="r-bloco">
+         <h2 class="r-sec">Ingredientes</h2>
+         <ul class="ing">${(r.ingredientes||[]).map(i=>
+            `<li><span class="qtd">${i.qtd||""}</span><span class="txt">${i.nome}</span></li>`).join("")}</ul>
+       </div>
+       <div class="r-bloco">
+         <h2 class="r-sec">Preparação</h2>
+         <ol class="passos">${(r.passos||[]).map(p=>`<li>${p}</li>`).join("")}</ol>
+       </div>
+       ${r.nota?`<div class="r-nota"><b>Nota da Avó</b><p>${r.nota}</p></div>`:""}
+       <div class="r-rodape"><span>Receitas da Avó Alice</span><span>${cat?cat.nome:""}</span></div>`;
+
+    // riscar ao tocar — ajuda a não perder o sítio a cozinhar
+    c.querySelectorAll("ul.ing li, ol.passos li").forEach(li=>{
+      li.onclick = ()=>li.classList.toggle("feito");
+    });
+  }
+
+  $("#receita").classList.add("on");
+  $("#receita").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+
+function fechar(){
+  $("#receita").classList.remove("on");
+  document.body.style.overflow = "";
+}
+
+/* =============================================================
+   ROTAS
+   ============================================================= */
+function rota(){
+  const m = location.hash.match(/^#\/r\/(.+)$/);
+  if(m && DADOS) abrirReceita(decodeURIComponent(m[1]));
+  else fechar();
+}
+addEventListener("hashchange", rota);
+$("#btn-voltar").onclick = ()=>{ history.length>1 ? history.back() : (location.hash=""); };
+
+/* =============================================================
+   INTERAÇÕES
+   ============================================================= */
+$("#btn-abrir").onclick = ()=>{
+  $("#capa").classList.add("sai");
+  sessionStorage.setItem("capa-vista","1");
+};
+if(sessionStorage.getItem("capa-vista") || location.hash) $("#capa").classList.add("sai");
+
+$("#btn-procura").onclick = ()=>{
+  const cx = $("#cx-procura");
+  cx.classList.toggle("on");
+  if(cx.classList.contains("on")) $("#ip-procura").focus();
+  else { termo=""; $("#ip-procura").value=""; desenharLista(); }
+};
+$("#ip-procura").oninput = e=>{ termo = e.target.value; desenharLista(); };
+
+/* --- folha: sobre --- */
+const FOLHA_SOBRE = `
+  <h3>Sobre este livro</h3>
+  <p>As receitas da Avó Alice, reunidas para a família não as perder. Cada uma foi transcrita tal como ela a escreveu — sem modernizar, sem corrigir.</p>
+  <p>Podes instalar isto no telemóvel e fica com ícone próprio, como uma app. Funciona sem internet depois da primeira visita, e atualiza-se sozinho sempre que houver receitas novas.</p>
+  <p style="font-family:Caveat,cursive;font-size:21px;color:var(--vermelho);margin-top:20px">Com carinho, para a Avó Alice.</p>
+  <button class="fechar" onclick="document.getElementById('folha').classList.remove('on')">Fechar</button>`;
+
+const FOLHA_IOS = `
+  <h3>Instalar no iPhone</h3>
+  <p>O Safari não instala sozinho — são dois toques:</p>
+  <ol>
+    <li>Toca no botão <span class="kbd">Partilhar ↑</span> na barra de baixo.</li>
+    <li>Desce e escolhe <span class="kbd">Adicionar ao Ecrã Principal</span>.</li>
+  </ol>
+  <p>Fica com o ícone da capa no ecrã, e abre em ecrã inteiro como qualquer app.</p>
+  <button class="fechar" onclick="document.getElementById('folha').classList.remove('on')">Percebi</button>`;
+
+function folha(html){ $("#folha-c").innerHTML = html; $("#folha").classList.add("on"); }
+$("#btn-sobre").onclick = ()=>folha(FOLHA_SOBRE);
+$("#folha").onclick = e=>{ if(e.target.id==="folha") $("#folha").classList.remove("on"); };
+
+/* =============================================================
+   PWA — INSTALAÇÃO
+   ============================================================= */
+let promptInstalar = null;
+const jaInstalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const eIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+addEventListener("beforeinstallprompt", e=>{
+  e.preventDefault();
+  promptInstalar = e;
+  if(!localStorage.getItem("instalar-dispensado")) mostrarInstalar();
+});
+
+function mostrarInstalar(){ setTimeout(()=>$("#av-instalar").classList.add("on"), 2600); }
+
+$("#btn-instalar").onclick = async ()=>{
+  $("#av-instalar").classList.remove("on");
+  if(promptInstalar){ promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar=null; }
+  else folha(FOLHA_IOS);
+};
+$("#btn-instalar-nao").onclick = ()=>{
+  $("#av-instalar").classList.remove("on");
+  localStorage.setItem("instalar-dispensado","1");
+};
+
+// iOS não dispara beforeinstallprompt — mostramos as instruções manuais
+if(eIOS && !jaInstalada && !localStorage.getItem("instalar-dispensado")) mostrarInstalar();
+
+/* =============================================================
+   SERVICE WORKER — atualização automática
+   ============================================================= */
+if("serviceWorker" in navigator){
+  addEventListener("load", async ()=>{
+    try{
+      const reg = await navigator.serviceWorker.register("sw.js");
+
+      // versão nova encontrada → avisa o utilizador
+      reg.addEventListener("updatefound", ()=>{
+        const novo = reg.installing;
+        novo.addEventListener("statechange", ()=>{
+          if(novo.state==="installed" && navigator.serviceWorker.controller){
+            $("#av-atualizar").classList.add("on");
+            $("#btn-atualizar").onclick = ()=>{
+              novo.postMessage({tipo:"ATIVAR-JA"});
+            };
+          }
+        });
+      });
+
+      // procura versões novas: ao abrir, e sempre que volta ao ecrã
+      reg.update();
+      document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) reg.update(); });
+      setInterval(()=>reg.update(), 60*60*1000);
+
+    }catch(e){ /* sem SW, o site continua a funcionar */ }
+  });
+
+  let arecarregar = false;
+  navigator.serviceWorker.addEventListener("controllerchange", ()=>{
+    if(arecarregar) return;
+    arecarregar = true;
+    location.reload();
+  });
+}
+
+iniciar();
+</script>
+</body>
+</html>

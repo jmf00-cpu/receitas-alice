@@ -1,0 +1,80 @@
+{
+  "versao": "2026-07-28",
+  "titulo": "Receitas da Avó Alice",
+  "subtitulo": "O livro de família",
+  "categorias": [
+    { "id": "entradas-sopas",   "nome": "Entradas e Sopas",           "icone": "sopa",       "ordem": 1 },
+    { "id": "acompanhamentos",  "nome": "Acompanhamentos",            "icone": "arroz",      "ordem": 2 },
+    { "id": "peixe",            "nome": "Pratos Principais — Peixe",  "icone": "peixe",      "ordem": 3 },
+    { "id": "carne",            "nome": "Pratos Principais — Carne",  "icone": "carne",      "ordem": 4 },
+    { "id": "sobremesas",       "nome": "Sobremesas",                 "icone": "sobremesa",  "ordem": 5 }
+  ],
+  "receitas": [
+    {
+      "id": "lombinho-de-porco-com-uvas-e-moscatel",
+      "nome": "Lombinho de porco com uvas e moscatel",
+      "categoria": "carne",
+      "estado": "pronta",
+      "tempo": "30 min",
+      "porcoes": "4",
+      "ingredientes": [
+        { "qtd": "1", "nome": "lombinho de porco" },
+        { "qtd": "q.b.", "nome": "sal e pimenta" },
+        { "qtd": "q.b.", "nome": "azeite" },
+        { "qtd": "12", "nome": "bagas de uvas moscatel (sem grainhas)" },
+        { "qtd": "1 colher (sopa)", "nome": "manteiga" },
+        { "qtd": "40 ml", "nome": "vinho moscatel branco" }
+      ],
+      "passos": [
+        "Corte às rodelas grossas um lombinho de porco e tempere com sal e pimenta (a pimenta é sempre melhor moída na hora) e um pouco de azeite.",
+        "Leve a selar numa frigideira bem quente de um lado e do outro (não mexer para não cozerem).",
+        "Retire os pedaços do lombinho.",
+        "Na mesma frigideira faça o molho: calcule 12 bagas de uvas moscatel, sem grainhas, cortadas ao meio, a saltear (fritar) ± 3 minutos.",
+        "Junte uma boa colher (de sopa) de manteiga e deixe derreter.",
+        "Misture 40 ml de vinho moscatel branco e mexa durante 3 ou 4 minutos para evaporar o álcool.",
+        "Tempere com um pouquinho de sal e pimenta e regue a carne com este delicioso molho."
+      ],
+      "nota": ""
+    },
+
+    { "id": "sopa", "nome": "Sopa", "categoria": "entradas-sopas", "estado": "por-transcrever" },
+    { "id": "sopa-de-peixe", "nome": "Sopa de peixe", "categoria": "entradas-sopas", "estado": "por-transcrever" },
+    { "id": "sopa-de-cacao", "nome": "Sopa de cação", "categoria": "entradas-sopas", "estado": "por-transcrever" },
+    { "id": "canja-de-galinha", "nome": "Canja de galinha (massa ou arroz)", "categoria": "entradas-sopas", "estado": "por-transcrever" },
+
+    { "id": "arroz-de-cenoura", "nome": "Arroz de cenoura", "categoria": "acompanhamentos", "estado": "por-transcrever" },
+    { "id": "arroz-de-ervilhas", "nome": "Arroz de ervilhas", "categoria": "acompanhamentos", "estado": "por-transcrever" },
+    { "id": "arroz-de-tomate", "nome": "Arroz de tomate", "categoria": "acompanhamentos", "estado": "por-transcrever" },
+    { "id": "batatas-fritas", "nome": "Batatas fritas", "categoria": "acompanhamentos", "estado": "por-transcrever" },
+
+    { "id": "bacalhau-de-natal", "nome": "Bacalhau de Natal", "categoria": "peixe", "estado": "por-transcrever" },
+    { "id": "bacalhau-com-salsa", "nome": "Bacalhau com salsa (à moda da Avó Catarina)", "categoria": "peixe", "estado": "por-transcrever" },
+    { "id": "bacalhau-a-bras", "nome": "Bacalhau à Brás", "categoria": "peixe", "estado": "por-transcrever" },
+    { "id": "cacao-frito", "nome": "Cação frito", "categoria": "peixe", "estado": "por-transcrever" },
+    { "id": "filetes", "nome": "Filetes", "categoria": "peixe", "estado": "por-transcrever" },
+
+    { "id": "guisado-de-frango", "nome": "Guisado de frango", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "frango-a-bras", "nome": "Frango à Brás", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "frango-a-fatima", "nome": "Frango à Fátima", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "empadao", "nome": "Empadão", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "picadinho", "nome": "Picadinho", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "bochechas-de-porco", "nome": "Bochechas de porco", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "lombo-de-porco-assado-no-forno", "nome": "Lombo de porco assado no forno", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "borrego-assado-no-forno", "nome": "Borrego assado no forno", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "entrecosto-barbecue", "nome": "Entrecosto barbecue", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "massas-a-italiana", "nome": "Massas à italiana", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "arroz-de-pato", "nome": "Arroz de pato", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "bolonhesa", "nome": "Bolonhesa", "categoria": "carne", "estado": "por-transcrever" },
+    { "id": "magret-de-pato", "nome": "Magret de pato", "categoria": "carne", "estado": "por-transcrever" },
+
+    { "id": "tarte-de-amendoa", "nome": "Tarte de amêndoa", "categoria": "sobremesas", "estado": "por-transcrever" },
+    { "id": "sogras-e-noras", "nome": "Sogras e noras", "categoria": "sobremesas", "estado": "por-transcrever" },
+    { "id": "tarte-de-leite-condensado", "nome": "Tarte de leite condensado", "categoria": "sobremesas", "estado": "por-transcrever" },
+    { "id": "semifrio-de-suspiros", "nome": "Semifrio de suspiros", "categoria": "sobremesas", "estado": "por-transcrever" },
+    { "id": "mousse-de-leite-condensado", "nome": "Mousse de leite condensado", "categoria": "sobremesas", "estado": "por-transcrever" },
+    { "id": "mousse-de-oreo", "nome": "Mousse de Oreo", "categoria": "sobremesas", "estado": "por-transcrever" },
+    { "id": "crumble-de-maca", "nome": "Crumble de maçã", "categoria": "sobremesas", "estado": "por-transcrever" },
+    { "id": "bolo-dos-peros", "nome": "Bolo dos pêros", "categoria": "sobremesas", "estado": "por-transcrever" },
+    { "id": "talhadinha", "nome": "Talhadinha — Avó Catarina", "categoria": "sobremesas", "estado": "por-transcrever" }
+  ]
+}
