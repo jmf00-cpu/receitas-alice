@@ -12,8 +12,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Avó Alice">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" href="favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -363,6 +365,30 @@ ol.passos li.feito::before{background:var(--suave)}
   padding:2px 8px;border-radius:6px;background:var(--papel-2);
   border:1px solid var(--linha);font-size:13px;
 }
+
+/* passos de instalação no iPhone */
+.passo-ios{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:16px 0;border-bottom:1px solid var(--linha);
+}
+.passo-ios:last-of-type{border-bottom:0}
+.num-ios{
+  width:28px;height:28px;flex-shrink:0;border-radius:50%;
+  background:var(--vermelho);color:var(--papel);
+  font-family:"Fraunces",serif;font-weight:600;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+}
+.passo-ios b{
+  font-family:"Fraunces",serif;font-weight:600;font-size:16px;
+  display:block;margin-bottom:4px;
+}
+.passo-ios p{font-size:14.5px;color:var(--suave);margin:0;line-height:1.45}
+.icone-demo{
+  margin-top:10px;width:46px;height:46px;border-radius:11px;
+  background:var(--papel-2);border:1px solid var(--linha);
+  display:grid;place-items:center;color:var(--vermelho);
+}
+.icone-demo svg{width:23px;height:23px}
 </style>
 </head>
 <body>
@@ -411,7 +437,7 @@ ol.passos li.feito::before{background:var(--suave)}
 
 <!-- ============ AVISOS ============ -->
 <div class="aviso" id="av-instalar">
-  <p><b>Instalar no telemóvel</b>Fica com um ícone, como uma app.</p>
+  <p><b id="av-instalar-t">Instalar no telemóvel</b><span id="av-instalar-s">Fica com um ícone, como uma app.</span></p>
   <button class="sim" id="btn-instalar">Instalar</button>
   <button class="nao" id="btn-instalar-nao" aria-label="Agora não">×</button>
 </div>
@@ -634,13 +660,35 @@ const FOLHA_SOBRE = `
   <button class="fechar" onclick="document.getElementById('folha').classList.remove('on')">Fechar</button>`;
 
 const FOLHA_IOS = `
-  <h3>Instalar no iPhone</h3>
-  <p>O Safari não instala sozinho — são dois toques:</p>
-  <ol>
-    <li>Toca no botão <span class="kbd">Partilhar ↑</span> na barra de baixo.</li>
-    <li>Desce e escolhe <span class="kbd">Adicionar ao Ecrã Principal</span>.</li>
-  </ol>
-  <p>Fica com o ícone da capa no ecrã, e abre em ecrã inteiro como qualquer app.</p>
+  <h3>Pôr no ecrã do iPhone</h3>
+  <p style="color:var(--suave);font-size:14px">A Apple não deixa instalar com um toque — mas são só dois passos, e depois fica igual a uma app.</p>
+
+  <div class="passo-ios">
+    <div class="num-ios">1</div>
+    <div>
+      <b>Toca no botão de partilha</b>
+      <p>Está na barra de baixo do Safari — um quadrado com uma seta a sair para cima.</p>
+      <div class="icone-demo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 15V3"/><path d="m8 7 4-4 4 4"/>
+          <path d="M6 12H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="passo-ios">
+    <div class="num-ios">2</div>
+    <div>
+      <b>Escolhe “Adicionar ao Ecrã Principal”</b>
+      <p>Desce na lista que aparece. Depois toca em <span class="kbd">Adicionar</span> no canto superior direito.</p>
+    </div>
+  </div>
+
+  <p style="font-family:Caveat,cursive;font-size:20px;color:var(--vermelho);margin-top:18px">
+    Fica com a cara da avó no ecrã, abre sem barras do browser e funciona sem internet.
+  </p>
+  <p style="font-size:13px;color:var(--suave)">Só funciona no Safari. No Chrome do iPhone a opção não existe.</p>
   <button class="fechar" onclick="document.getElementById('folha').classList.remove('on')">Percebi</button>`;
 
 function folha(html){ $("#folha-c").innerHTML = html; $("#folha").classList.add("on"); }
@@ -673,7 +721,12 @@ $("#btn-instalar-nao").onclick = ()=>{
 };
 
 // iOS não dispara beforeinstallprompt — mostramos as instruções manuais
-if(eIOS && !jaInstalada && !localStorage.getItem("instalar-dispensado")) mostrarInstalar();
+if(eIOS && !jaInstalada && !localStorage.getItem("instalar-dispensado")){
+  $("#av-instalar-t").textContent = "Pôr no ecrã do iPhone";
+  $("#av-instalar-s").textContent = "Dois passos e fica como uma app.";
+  $("#btn-instalar").textContent  = "Ver como";
+  mostrarInstalar();
+}
 
 /* =============================================================
    SERVICE WORKER — atualização automática

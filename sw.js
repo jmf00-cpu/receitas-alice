@@ -7,7 +7,7 @@
    Sem rede? Serve o que tiver em cache. A app nunca fica em branco.
    ============================================================= */
 
-const VERSAO = "alice-v1";          // ← subir o número força limpeza total da cache
+const VERSAO = "alice-v2";          // ← subir o número força limpeza total da cache
 const CACHE  = `receitas-${VERSAO}`;
 
 const ESSENCIAIS = [
@@ -16,12 +16,12 @@ const ESSENCIAIS = [
   "./receitas.json",
   "./manifest.json",
   "./capa.jpg",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/maskable-192.png",
-  "./icons/maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./icons/favicon.png"
+  "./icon-192.png",
+  "./icon-512.png",
+  "./maskable-192.png",
+  "./maskable-512.png",
+  "./apple-touch-icon.png",
+  "./favicon.png"
 ];
 
 /* ---------- Instalação ---------- */
