@@ -7,7 +7,7 @@
    Sem rede? Serve o que tiver em cache. A app nunca fica em branco.
    ============================================================= */
 
-const VERSAO = "alice-v2";          // ← subir o número força limpeza total da cache
+const VERSAO = "alice-v4";          // ← subir o número força limpeza total da cache
 const CACHE  = `receitas-${VERSAO}`;
 
 const ESSENCIAIS = [
