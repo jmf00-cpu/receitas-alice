@@ -1,0 +1,11 @@
+# Fotos originais das receitas — ficam só no computador (o repositório é público)
+fotos/
+
+# PDFs gerados do livro
+livro/output/
+*.pdf
+
+# Lixo do sistema
+Thumbs.db
+desktop.ini
+.DS_Store
