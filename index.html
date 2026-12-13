@@ -171,30 +171,6 @@ header.rolado{box-shadow:0 10px 24px -18px rgba(58,44,34,.55)}
 .procura input:focus{border-color:var(--vermelho)}
 .procura input::placeholder{color:var(--suave)}
 
-/* separadores de categoria */
-nav.abas{
-  position:relative;
-  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
-  padding:0 18px 12px;max-width:var(--largura);margin:0 auto;
-}
-nav.abas::-webkit-scrollbar{display:none}
-.aba{
-  position:relative;z-index:1;
-  flex-shrink:0;padding:8px 15px;border-radius:999px;
-  font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-  border:1px solid var(--linha);background:transparent;color:var(--suave);
-  white-space:nowrap;transition:color .3s,border-color .3s,transform .3s var(--mola);
-}
-.aba:active{transform:scale(.95)}
-.aba.on{border-color:transparent;color:var(--papel)}
-/* a "pílula" vermelha desliza para o separador escolhido */
-.pilula{
-  position:absolute;left:0;top:0;z-index:0;
-  border-radius:999px;background:var(--vermelho);
-  box-shadow:0 6px 14px -8px rgba(158,43,37,.7);
-  pointer-events:none;
-}
-.pilula.anima{transition:transform .5s var(--mola),width .5s var(--mola)}
 
 /* ---------- LISTA ---------- */
 main{max-width:var(--largura);margin:0 auto;padding:20px 18px calc(46px + var(--safe-b))}
@@ -265,6 +241,100 @@ main{max-width:var(--largura);margin:0 auto;padding:20px 18px calc(46px + var(--
   text-align:center;padding:56px 20px;color:var(--suave);
 }
 .vazio .caveat{font-family:"Caveat",cursive;font-size:24px;color:var(--suave)}
+
+/* ---------- INÍCIO: categorias grandes, lado a lado ---------- */
+.saudacao{font-family:"Caveat",cursive;font-size:25px;line-height:1.1;color:var(--suave);margin:0 2px 14px}
+.categorias{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  /* três filas que cabem no ecrã do telemóvel sem scroll */
+  grid-auto-rows:clamp(138px, calc((100dvh - 250px) / 3), 230px);
+}
+/* ecrãs baixos (iPhone SE): sem a frase, blocos mais compactos, continua sem scroll */
+@media(max-height:680px){
+  .saudacao{display:none}
+  .categorias{grid-auto-rows:clamp(128px, calc((100dvh - 200px) / 3), 230px)}
+  .cat{padding:13px 14px 12px}
+  .cat .cat-ic{width:38px;height:38px;border-radius:12px}
+  .cat .cat-ic svg{width:21px;height:21px}
+}
+.cat:last-child:nth-child(odd){grid-column:1 / -1}
+.cat{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  padding:16px 16px 15px;text-align:left;
+  background:var(--papel-2);border:1px solid var(--linha);border-radius:20px;
+  box-shadow:var(--sombra);
+  container-type:inline-size;   /* o tamanho do nome acompanha a largura do bloco */
+  transition:transform .45s var(--mola),box-shadow .35s,border-color .35s;
+}
+.cat:active{transform:scale(.97);transition-duration:.1s}
+.cat-fundo{
+  position:absolute;right:-18px;bottom:-22px;z-index:-1;
+  width:62%;max-width:150px;aspect-ratio:1;
+  color:var(--vermelho);opacity:.07;transform:rotate(-12deg);
+  transition:transform .6s var(--mola);
+}
+.cat-fundo svg{width:100%;height:100%}
+@media(hover:hover){
+  .cat:hover{
+    transform:translateY(-3px);border-color:#D2BB8F;
+    box-shadow:0 1px 2px rgba(58,44,34,.06),0 20px 36px -18px rgba(58,44,34,.45);
+  }
+  .cat:hover .cat-fundo{transform:rotate(-4deg) scale(1.06)}
+}
+.cat-ic{
+  width:46px;height:46px;flex-shrink:0;border-radius:14px;
+  display:grid;place-items:center;
+  background:rgba(158,43,37,.09);color:var(--vermelho);
+}
+.cat-ic svg{width:25px;height:25px}
+.cat.vazia .cat-ic{background:rgba(154,132,102,.14);color:var(--suave)}
+.cat-txt{display:block;width:100%}
+.cat-pre{
+  display:block;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--suave);margin-bottom:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cat-nome{
+  display:block;font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+  font-size:clamp(17px,13cqi,25px);line-height:1.05;color:var(--vermelho);
+}
+/* nomes compridos ("Acompanhamentos") encolhem para caber numa linha */
+.cat-nome.longo{font-size:clamp(15px,10.4cqi,23px)}
+.cat-cont{
+  display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--suave);margin-top:7px;
+}
+.cat-barra{display:block;height:3px;border-radius:3px;background:var(--linha);margin-top:8px;overflow:hidden}
+.cat-barra i{
+  display:block;height:100%;border-radius:3px;background:var(--vermelho);
+  transform-origin:left;animation:barra 1s var(--mola) .35s backwards;
+}
+@keyframes barra{from{transform:scaleX(0)}}
+@media(min-width:900px){
+  .categorias{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:260px;gap:14px}
+  .cat:last-child:nth-child(odd){grid-column:auto}
+  .cat{padding:20px}
+}
+
+/* ---------- CATEGORIA: lista das receitas, para baixo ---------- */
+.voltar-cat{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--vermelho);
+  padding:6px 8px 6px 2px;margin:-6px 0 10px;border-radius:8px;
+}
+.voltar-cat svg{width:16px;height:16px}
+.cat-cab{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--linha);
+}
+.cat-cab .cat-ic{width:54px;height:54px;border-radius:16px}
+.cat-cab .cat-ic svg{width:29px;height:29px}
+.cat-titulo{
+  font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+  font-size:clamp(28px,7.5vw,38px);line-height:1.02;color:var(--vermelho);
+}
+.cat-cab .cat-cont{margin-top:6px}
 
 /* ---------- RECEITA ---------- */
 #receita{
@@ -559,7 +629,6 @@ ol.passos li.feito::before{content:"✓";background:var(--verde);animation:pop .
     </div></div>
   </div>
 
-  <nav class="abas" id="abas"></nav>
 </header>
 
 <main id="lista"></main>
@@ -600,7 +669,8 @@ ol.passos li.feito::before{content:"✓";background:var(--verde);animation:pop .
    ESTADO
    ============================================================= */
 let DADOS = null;
-let filtro = "todas";
+let vista  = "inicio";   // "inicio" (as categorias) ou o id de uma categoria
+let navegou = false;     // já se navegou dentro da app → o "voltar" pode usar o histórico
 let termo  = "";
 
 const $  = s => document.querySelector(s);
@@ -632,8 +702,8 @@ async function iniciar(){
     if(c) DADOS = JSON.parse(c);
   }
   if(!DADOS){ $("#lista").innerHTML = '<div class="vazio"><p class="caveat">Não foi possível carregar as receitas.<br>Verifica a ligação.</p></div>'; return; }
-  desenharAbas();
-  desenharLista(capaFechada());
+  vista = vistaDoHash();
+  desenhar(capaFechada());
   rota();
 }
 
@@ -641,106 +711,131 @@ const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matche
 const capaFechada  = () => $("#capa").classList.contains("sai") || $("#capa").classList.contains("abre");
 
 /* =============================================================
-   ABAS
+   VISTAS
+   início    → as categorias, grandes, lado a lado (sem scroll)
+   categoria → as receitas dessa categoria, para baixo
+   procura   → resultados de todas as categorias
    ============================================================= */
-function desenharAbas(){
-  const n = $("#abas");
-  n.innerHTML = '<span class="pilula" id="pilula"></span>';
-  const cats = [{id:"todas",nome:"Todas"}, ...DADOS.categorias];
-  cats.forEach(c=>{
-    const b = el("button","aba"+(filtro===c.id?" on":""));
-    b.dataset.id = c.id;
-    b.textContent = c.nome.replace(/^Pratos Principais — /,"");
-    b.onclick = ()=>escolherCategoria(c.id);
-    n.appendChild(b);
-  });
-  moverPilula(false);
+const nomeCurto = c => c.nome.replace(/^Pratos Principais — /,"");
+const preDe     = c => /^Pratos Principais/.test(c.nome) ? `<span class="cat-pre">Pratos principais</span>` : "";
+const icone     = c => ICONES[c.icone] || ICONES.vazio;
+const esc       = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const categoriasOrdenadas = () => [...DADOS.categorias].sort((a,b)=>a.ordem-b.ordem);
+const contar = id => {
+  const rs = DADOS.receitas.filter(r=>r.categoria===id);
+  return { total: rs.length, prontas: rs.filter(r=>r.estado==="pronta").length };
+};
+// prontas primeiro, depois por ordem alfabética
+const ordenar = rs => rs.sort((a,b)=>{
+  const pa = a.estado==="pronta"?0:1, pb = b.estado==="pronta"?0:1;
+  return pa-pb || a.nome.localeCompare(b.nome,"pt");
+});
+// devolve uma função que marca cada elemento para entrar em cascata
+const cascataDe = animar => {
+  let ordem = 0;
+  return n => { if(animar && n){ n.classList.add("entra"); n.style.setProperty("--i", Math.min(ordem++, 14)); } };
+};
+
+function vistaDoHash(){
+  let m = location.hash.match(/^#\/c\/(.+)$/);
+  if(m) return decodeURIComponent(m[1]);
+  m = location.hash.match(/^#\/r\/(.+)$/);
+  if(m && DADOS){
+    const r = DADOS.receitas.find(x=>x.id===decodeURIComponent(m[1]));
+    if(r) return r.categoria;
+  }
+  return "inicio";
 }
 
-function escolherCategoria(id){
-  if(filtro===id) return;
-  filtro = id;
-  document.querySelectorAll(".aba").forEach(a=>a.classList.toggle("on", a.dataset.id===id));
-  moverPilula(true);
-  desenharLista(true);
-  window.scrollTo({top:0, behavior: semMovimento() ? "auto" : "smooth"});
-}
-
-/* a pílula vermelha desliza para o separador ativo, que fica centrado */
-function moverPilula(animar){
-  const p = $("#pilula"), b = $(".aba.on"), n = $("#abas");
-  if(!p || !b) return;
-  p.classList.toggle("anima", animar);
-  p.style.width  = b.offsetWidth+"px";
-  p.style.height = b.offsetHeight+"px";
-  p.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`;
-  n.scrollTo({left: b.offsetLeft - (n.clientWidth - b.offsetWidth)/2, behavior: animar && !semMovimento() ? "smooth" : "auto"});
-}
-// as larguras mudam quando as fontes chegam e quando o ecrã roda
-document.fonts && document.fonts.ready.then(()=>moverPilula(false));
-addEventListener("resize", ()=>moverPilula(false));
-
-/* =============================================================
-   LISTA
-   ============================================================= */
-function desenharLista(animar){
+function desenhar(animar){
   if(!DADOS) return;
-  const main = $("#lista");
-  let ordem = 0;   // índice para a cascata de entrada
-  const cascata = n => { if(animar){ n.classList.add("entra"); n.style.setProperty("--i", Math.min(ordem++, 14)); } };
+  if(termo) desenharProcura(animar);
+  else if(vista==="inicio") desenharInicio(animar);
+  else desenharCategoria(animar);
+}
+
+function desenharInicio(animar){
+  const main = $("#lista"), cascata = cascataDe(animar);
+  main.innerHTML = `<p class="saudacao">O que vamos cozinhar hoje?</p>`;
+  cascata(main.firstElementChild);
+
+  const g = el("div","categorias");
+  categoriasOrdenadas().forEach(c=>{
+    const {total, prontas} = contar(c.id);
+    const b = el("button","cat"+(prontas?"":" vazia"));
+    b.dataset.cat = c.id;
+    cascata(b);
+    b.innerHTML =
+      `<span class="cat-fundo">${svg(icone(c),1.2)}</span>
+       <span class="cat-ic">${svg(icone(c))}</span>
+       <span class="cat-txt">
+         ${preDe(c)}<span class="cat-nome${nomeCurto(c).length > 12 && !/\s/.test(nomeCurto(c)) ? " longo" : ""}">${nomeCurto(c)}</span>
+         <span class="cat-cont">${prontas} de ${total} prontas</span>
+         <span class="cat-barra"><i style="width:${total ? Math.round(prontas/total*100) : 0}%"></i></span>
+       </span>`;
+    b.onclick = ()=>{ navegou = true; location.hash = "#/c/"+c.id; };
+    g.appendChild(b);
+  });
+  main.appendChild(g);
+}
+
+function cartaoReceita(r, cat){
+  const pronta = r.estado==="pronta";
+  const b = el("button","cartao "+(pronta?"pronta":"pendente"));
+  b.dataset.id = r.id;
+  b.innerHTML =
+    `<span class="selo">${svg(icone(cat))}</span>
+     <span class="txt">
+       <span class="nome">${r.nome}</span>
+       <span class="sub">${pronta ? (r.tempo? r.tempo+" · ":"")+"Pronta" : "Por transcrever"}</span>
+     </span>
+     <span class="seta">${svg('<path d="m9 6 6 6-6 6"/>',2.2)}</span>`;
+  b.onclick = ()=>{ origem = b; navegou = true; location.hash = "#/r/"+r.id; };
+  return b;
+}
+
+function desenharCategoria(animar){
+  const cat = DADOS.categorias.find(c=>c.id===vista);
+  if(!cat){ vista = "inicio"; return desenharInicio(animar); }
+  const main = $("#lista"), cascata = cascataDe(animar);
+  const {total, prontas} = contar(cat.id);
+  main.innerHTML =
+    `<button class="voltar-cat" id="btn-categorias">${svg('<path d="m14 6-6 6 6 6"/>',2.2)}Categorias</button>
+     <div class="cat-cab">
+       <span class="cat-ic">${svg(icone(cat))}</span>
+       <div>${preDe(cat)}<h1 class="cat-titulo">${nomeCurto(cat)}</h1>
+         <span class="cat-cont">${prontas} de ${total} prontas</span></div>
+     </div>`;
+  cascata($("#btn-categorias"));
+  $("#btn-categorias").onclick = ()=>{ navegou ? history.back() : (location.hash = ""); };
+
+  const box = el("div","cartoes");
+  ordenar(DADOS.receitas.filter(r=>r.categoria===cat.id)).forEach(r=>{
+    const b = cartaoReceita(r, cat); cascata(b); box.appendChild(b);
+  });
+  main.appendChild(box);
+}
+
+function desenharProcura(animar){
+  const main = $("#lista"), cascata = cascataDe(animar);
   main.innerHTML = "";
-
   const t = norm(termo);
-  const corresponde = r => {
-    if(!t) return true;
-    if(norm(r.nome).includes(t)) return true;
-    return (r.ingredientes||[]).some(i=>norm(i.nome).includes(t));
-  };
-
-  const cats = DADOS.categorias
-    .filter(c => filtro==="todas" || c.id===filtro)
-    .sort((a,b)=>a.ordem-b.ordem);
-
+  const corresponde = r => norm(r.nome).includes(t) || (r.ingredientes||[]).some(i=>norm(i.nome).includes(t));
   let total = 0;
-
-  cats.forEach(cat=>{
-    const rs = DADOS.receitas.filter(r=>r.categoria===cat.id && corresponde(r));
+  categoriasOrdenadas().forEach(cat=>{
+    const rs = ordenar(DADOS.receitas.filter(r=>r.categoria===cat.id && corresponde(r)));
     if(!rs.length) return;
     total += rs.length;
-
-    // prontas primeiro
-    rs.sort((a,b)=>{
-      const pa = a.estado==="pronta"?0:1, pb = b.estado==="pronta"?0:1;
-      return pa-pb || a.nome.localeCompare(b.nome,"pt");
-    });
-
     const g = el("section","grupo");
-    const prontas = rs.filter(r=>r.estado==="pronta").length;
-    g.innerHTML = `<h2>${cat.nome}<span class="cont">${prontas}/${rs.length}</span></h2>`;
+    g.innerHTML = `<h2>${cat.nome}<span class="cont">${rs.length}</span></h2>`;
     cascata(g.firstElementChild);
-
     const box = el("div","cartoes");
-    rs.forEach(r=>{
-      const pronta = r.estado==="pronta";
-      const b = el("button","cartao "+(pronta?"pronta":"pendente"));
-      b.dataset.id = r.id;
-      cascata(b);
-      b.innerHTML =
-        `<span class="selo">${svg(ICONES[cat.icone]||ICONES.vazio)}</span>
-         <span class="txt">
-           <span class="nome">${r.nome}</span>
-           <span class="sub">${pronta ? (r.tempo? r.tempo+" · ":"")+"Pronta" : "Por transcrever"}</span>
-         </span>
-         <span class="seta">${svg('<path d="m9 6 6 6-6 6"/>',2.2)}</span>`;
-      b.onclick = ()=>{ origem = b; location.hash = "#/r/"+r.id; };
-      box.appendChild(b);
-    });
+    rs.forEach(r=>{ const b = cartaoReceita(r, cat); cascata(b); box.appendChild(b); });
     g.appendChild(box);
     main.appendChild(g);
   });
-
   if(!total){
-    main.innerHTML = `<div class="vazio"><p class="caveat">Não encontrei nada com “${termo}”.<br>Tenta outra palavra.</p></div>`;
+    main.innerHTML = `<div class="vazio"><p class="caveat">Não encontrei nada com “${esc(termo)}”.<br>Tenta outra palavra.</p></div>`;
   }
 }
 
@@ -853,27 +948,65 @@ function comTransicao(mudar){
   t.finished.finally(()=>{ document.documentElement.classList.remove("vt"); limparNomes(); });
 }
 
+// o ícone e o nome do bloco da categoria "voam" para o cabeçalho da categoria
+const nomearBloco = b => { if(b){ nomear(b.querySelector(".cat-ic"),"cat-ic"); nomear(b.querySelector(".cat-nome"),"cat-nome"); } };
+const nomearCab   = () => { nomear($("#lista .cat-cab .cat-ic"),"cat-ic"); nomear($("#lista .cat-titulo"),"cat-nome"); };
+const blocoDe     = id => document.querySelector(`.cat[data-cat="${CSS.escape(id)}"]`);
+
+function mudarVista(nova){
+  const de = vista;
+  if(de==="inicio") nomearBloco(blocoDe(nova)); else nomearCab();
+  comTransicao(()=>{
+    limparNomes();
+    vista = nova;
+    desenhar(nova!=="inicio");   // ao voltar ao início, os blocos já lá estão: sem cascata
+    scrollTo(0,0);
+    if(nova==="inicio") nomearBloco(blocoDe(de)); else nomearCab();
+  });
+}
+
 function rota(){
   if(!DADOS) return;
   const m  = location.hash.match(/^#\/r\/(.+)$/);
   const id = m ? decodeURIComponent(m[1]) : null;
   const cartao = origem && origem.dataset.id===id ? origem : null;
   origem = null;
-  if(id === aberta) return;
 
   if(id){
+    if(id === aberta) return;
     if(cartao && !aberta){
       nomearCartao(cartao);
       comTransicao(()=>{ limparNomes(); abrirReceita(id); nomearReceita(); });
-    } else abrirReceita(id);
-  } else if(aberta){
-    const c = document.querySelector(`.cartao[data-id="${CSS.escape(aberta)}"]`);
+    } else {
+      // link direto: por baixo fica a categoria da receita
+      const r = DADOS.receitas.find(x=>x.id===id);
+      if(r && !termo && vista!==r.categoria){ vista = r.categoria; desenhar(false); }
+      abrirReceita(id);
+    }
+    return;
+  }
+
+  const nova = vistaDoHash();
+  if(aberta){
+    const idA = aberta;
     nomearReceita();
-    comTransicao(()=>{ limparNomes(); fechar(); if(c && visivel(c)) nomearCartao(c); });
+    comTransicao(()=>{
+      limparNomes();
+      fechar();
+      if(nova!==vista){ vista = nova; desenhar(false); scrollTo(0,0); }
+      const c = document.querySelector(`.cartao[data-id="${CSS.escape(idA)}"]`);
+      if(c && visivel(c)) nomearCartao(c);
+    });
+  } else if(nova !== vista){
+    mudarVista(nova);
   }
 }
 addEventListener("hashchange", rota);
-$("#btn-voltar").onclick = ()=>{ history.length>1 ? history.back() : (location.hash=""); };
+$("#btn-voltar").onclick = ()=>{
+  if(navegou) return history.back();
+  const r = DADOS && DADOS.receitas.find(x=>x.id===aberta);
+  location.hash = r ? "#/c/"+r.categoria : "";
+};
 
 /* =============================================================
    INTERAÇÕES
@@ -883,7 +1016,7 @@ $("#btn-abrir").onclick = ()=>{
   const capa = $("#capa");
   capa.classList.add("abre");
   sessionStorage.setItem("capa-vista","1");
-  setTimeout(()=>desenharLista(true), 280);
+  setTimeout(()=>desenhar(true), 280);
   setTimeout(()=>capa.classList.add("sai"), semMovimento() ? 0 : 1000);
 };
 if(sessionStorage.getItem("capa-vista") || location.hash) $("#capa").classList.add("sai");
@@ -906,12 +1039,12 @@ $("#btn-procura").onclick = ()=>{
   cx.classList.toggle("on");
   $("#btn-procura").classList.toggle("on", cx.classList.contains("on"));
   if(cx.classList.contains("on")) $("#ip-procura").focus({preventScroll:true});
-  else { termo=""; $("#ip-procura").value=""; $("#ip-procura").blur(); desenharLista(true); }
+  else { termo=""; $("#ip-procura").value=""; $("#ip-procura").blur(); desenhar(true); }
 };
 
 /* sombra no cabeçalho quando a lista desce */
 addEventListener("scroll", ()=>$("header").classList.toggle("rolado", scrollY > 4), {passive:true});
-$("#ip-procura").oninput = e=>{ termo = e.target.value; desenharLista(); };
+$("#ip-procura").oninput = e=>{ termo = e.target.value; desenhar(false); };
 
 /* --- folha: sobre --- */
 const FOLHA_SOBRE = `
