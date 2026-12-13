@@ -1,5 +1,5 @@
 {
-  "versao": "2026-07-29",
+  "versao": "2026-12-13",
   "titulo": "Receitas da Avó Alice",
   "subtitulo": "O livro de família",
   "categorias": [
@@ -194,7 +194,48 @@
 
     { "id": "bacalhau-de-natal", "nome": "Bacalhau de Natal", "categoria": "peixe", "estado": "por-transcrever" },
     { "id": "bacalhau-com-salsa", "nome": "Bacalhau com salsa (à moda da Avó Catarina)", "categoria": "peixe", "estado": "por-transcrever" },
-    { "id": "bacalhau-a-bras", "nome": "Bacalhau à Brás", "categoria": "peixe", "estado": "por-transcrever" },
+    {
+      "id": "bacalhau-a-bras",
+      "nome": "Bacalhau à Brás",
+      "categoria": "peixe",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "2", "nome": "postas de lombos de bacalhau congelado (Riberalves, por exemplo)" },
+        { "qtd": "6", "nome": "batatas grandes" },
+        { "qtd": "2", "nome": "cebolas grandes, picadas, às meias-luas muito finas ou em rodelas fininhas" },
+        { "qtd": "± 1 colher (sopa)", "nome": "alho picado" },
+        { "qtd": "1 ou 2", "nome": "folhas de louro" },
+        { "qtd": "6 a 8 ±", "nome": "ovos" },
+        { "qtd": "", "nome": "azeite" },
+        { "qtd": "", "nome": "óleo" },
+        { "qtd": "uma pitada", "nome": "piripiri" },
+        { "qtd": "1 colherinha (café)", "nome": "gengibre ralado (às vezes)" },
+        { "qtd": "1 colher (café)", "nome": "tomilho em folhinhas (frasco do Margão)" },
+        { "qtd": "", "nome": "sal" },
+        { "qtd": "", "nome": "salsa picada" }
+      ],
+      "passos": [
+        "Deixa-se descongelar o bacalhau.",
+        "Põe-se ao lume um tacho com água (o suficiente para cobrir o bacalhau). Deixa-se ferver.",
+        "Logo que ferva mete-se o bacalhau, com a pele por cima (para não pegar ao fundo do tacho).",
+        "Logo que recomece a fervura contam-se 6 a 7 minutos e apaga-se o lume. O bacalhau nesta altura está a abrir em lascas, o que significa que está no ponto.",
+        "Desfia-se, quer dizer, lasca-se grosseiramente depois de retiradas as peles e espinhas. Reserva-se.",
+        "Antes de colocares a cebola, aqueces o tacho com azeite e só quando estiver bem quente colocas a cebola.",
+        "E… lá vai o belo refogado numa fritadeira larga: azeite, cebola picada – alho picado (bastante) e uma folha de louro.",
+        "Acrescenta uma pitada de piripiri. Às vezes até um pouquinho de gengibre ralado. O gengibre é uma raiz que se vende nos supermercados e que se descasca (é um caule subterrâneo para ser mais exata). Uma colherinha de café é o suficiente. Também se vende gengibre em pó, mas eu uso assim.",
+        "Um pouquinho (1 colher de café) de tomilho em folhinhas (frasco do Margão). Isto é tudo opcional.",
+        "Já temos o refogado feito, mistura-se o bacalhau e mexe-se bem para tomar o paladar do refogado.",
+        "Entretanto já preparamos as batatas peladas e cortadas às rodelas finas e depois cortadas aos palitos o mais fino possível. É já usual comprar batata palha que se vende em palitos finos ou mais grossos.",
+        "Lavar bem até retirar o branco da água.",
+        "Fritam-se em óleo bem quente e vão-se misturando no tacho onde está o refogado e o bacalhau. Vai-se sempre envolvendo bem as batatas no bacalhau e refogado.",
+        "Finalmente misturam-se os ovos batidos e envolver bem.",
+        "Muito importante: o bacalhau deve ficar cremoso. Para isso os ovos é que não podem cozer demasiado para não ficar seco.",
+        "Eu costumo deixar uma parte dos ovos batidos para misturar no fim, e já fora do lume porque o calor é o suficiente para cozer os ovos.",
+        "Salpica-se de salsa picada para refrescar e enfeitar.",
+        "Nota – é preciso pôr sempre um pouco de sal, porque o do bacalhau não chega. Põe-se logo no refogado da cebola e um pouquinho nos ovos quando se batem."
+      ],
+      "nota": ""
+    },
     { "id": "cacao-frito", "nome": "Cação frito", "categoria": "peixe", "estado": "por-transcrever" },
     { "id": "filetes", "nome": "Filetes", "categoria": "peixe", "estado": "por-transcrever" },
 
