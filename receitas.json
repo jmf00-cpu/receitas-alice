@@ -441,7 +441,34 @@
     { "id": "massas-a-italiana", "nome": "Massas à italiana", "categoria": "carne", "estado": "por-transcrever" },
     { "id": "arroz-de-pato", "nome": "Arroz de pato", "categoria": "carne", "estado": "por-transcrever" },
     { "id": "bolonhesa", "nome": "Bolonhesa", "categoria": "carne", "estado": "por-transcrever" },
-    { "id": "magret-de-pato", "nome": "Magret de pato", "categoria": "carne", "estado": "por-transcrever" },
+    {
+      "id": "magret-de-pato",
+      "nome": "Magret de pato",
+      "categoria": "carne",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "", "nome": "peito de pato" },
+        { "qtd": "", "nome": "sal e pimenta" },
+        { "qtd": "", "nome": "massa de alho" },
+        { "qtd": "um pouco", "nome": "de sumo de uma laranja ou clementina" },
+        { "qtd": "1", "nome": "raminho de alecrim" },
+        { "qtd": "", "nome": "para o molho: a marinada, o sumo de uma laranja ou clementina" },
+        { "qtd": "uma colher", "nome": "de açúcar mascavado" },
+        { "qtd": "um cálice", "nome": "de vinho do Porto" },
+        { "qtd": "um pouco", "nome": "de manteiga fria" }
+      ],
+      "passos": [
+        "Primeiramente tempera-se o peito de pato com sal, pimenta, massa de alho, um pouco de sumo de uma laranja ou clementina e 1 raminho de alecrim.",
+        "Deixa-se marinar 3 ou 4 horas ou até de um dia para o outro.",
+        "Escorre-se muito bem e limpa-se de qualquer líquido. Reserva-se a marinada.",
+        "Entretanto com uma faca bem afiada fazem-se uns cortes em diagonal, mas com cuidado para cortar só a pele.",
+        "Numa frigideira fria coloca-se o peito do pato com a gordura virada para baixo. À medida que a frigideira aquece a gordura do pato vai saindo (até pode calcar com uma espátula para melhor sair a gordura). Esta operação faz-se ± durante 5 a 7 minutos de cada lado.",
+        "Retira-se e deixa-se descansar durante uns minutos.",
+        "Entretanto num tachinho faz-se o molho para o acompanhamento.",
+        "O molho mais simples é… assim: para colocar no magré de pato. Coloca a marinada onde esteve durante horas, o sumo de uma laranja ou clementina, uma colher de açúcar mascavado, um cálice de vinho do Porto. Mexe bem até engrossar um pouco. Põe um pouco de manteiga fria para amaciar o molho que deita por cima do magré."
+      ],
+      "nota": "Para o molho ser mais completo e saboroso eis outra receita: a marinada; o sumo de 1 clementina; 1 raminho de alecrim; 1 colher de sopa de doce de amora (que se compra no supermercado); 1 colher de sopa de mel; 2 colheres de sopa de molho de carne (faz-se dissolvendo metade ± dum cubo de carne Knorr num pouco de água quente); um pouquinho de farinha maizena (para espessar o molho); 1 cálice de vinho do Porto; e para finalizar 1 colher de manteiga para amaciar o molho. Mexe-se até espessar um pouco e coloca-se por cima do magré."
+    },
     {
       "id": "bife-a-portuguesa",
       "nome": "Bife à portuguesa",
