@@ -412,6 +412,30 @@
         "(Quem gosta deve usar um pouquinho de piripiri em pó que é mais fácil de aplicar)"
       ]
     },
+    {
+      "id": "lombo-ou-lombinho-de-porco-a-moda-antiga",
+      "nome": "Lombo ou lombinho de porco à moda antiga",
+      "categoria": "carne",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "", "nome": "lombo ou lombinho de porco" },
+        { "qtd": "", "nome": "sal" },
+        { "qtd": "", "nome": "massa de alho" },
+        { "qtd": "uma colher", "nome": "de massa de pimentão" },
+        { "qtd": "um pouco", "nome": "de vinho branco" },
+        { "qtd": "1 ou 2", "nome": "folhas de louro" },
+        { "qtd": "um pouco", "nome": "de azeite" },
+        { "qtd": "± 1 colher de sopa", "nome": "de banha de porco" },
+        { "qtd": "", "nome": "sumo de laranja" }
+      ],
+      "passos": [
+        "Tempera-se a carne com sal, esfrega-se bem com massa de alho, uma colher de massa de pimentão (vende-se nos talhos ou em supermercados) um pouco de vinho branco, 1 ou 2 folhas de louro, um pouco de azeite por cima do lombo e ± 1 colher de sopa de banha de porco (vende-se em todos os supermercados).",
+        "Rega-se com sumo de laranja.",
+        "Vai ao forno num tabuleiro de pirex. Vai-se virando de vez em quando.",
+        "Se for lombinho coze ou assa mais depressa.",
+        "Se quiser saber se já está assado é só espetar o bico da faca ou garfo. Se sair líquido ainda não está pronto."
+      ]
+    },
     { "id": "borrego-assado-no-forno", "nome": "Borrego assado no forno", "categoria": "carne", "estado": "por-transcrever" },
     { "id": "entrecosto-barbecue", "nome": "Entrecosto barbecue", "categoria": "carne", "estado": "por-transcrever" },
     { "id": "massas-a-italiana", "nome": "Massas à italiana", "categoria": "carne", "estado": "por-transcrever" },
