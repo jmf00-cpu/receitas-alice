@@ -438,6 +438,32 @@
         "Introduza o bife e junte uma quantidade de manteiga para aveludar o molho."
       ]
     },
+    {
+      "id": "bochechas-no-forno",
+      "nome": "Bochechas no forno",
+      "categoria": "carne",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "", "nome": "bochechas de porco" },
+        { "qtd": "2 colheres de sopa", "nome": "de massa de pimentão" },
+        { "qtd": "2 colheres de sopa", "nome": "de massa de alho" },
+        { "qtd": "1 colher de sopa", "nome": "de banha (e mais um pouco a meio da cozedura)" },
+        { "qtd": "", "nome": "sal e pimenta" },
+        { "qtd": "2", "nome": "folhas de louro" },
+        { "qtd": "1 dl", "nome": "de vinho branco" },
+        { "qtd": "2", "nome": "cebolas" },
+        { "qtd": "", "nome": "azeite" }
+      ],
+      "passos": [
+        "Numa taça coloca a marinada: 2 colheres de sopa de massa de pimentão, 2 colheres de sopa de massa de alho, 1 colher de sopa de banha, sal e pimenta.",
+        "Massaje bem as bochechas. Junte 2 folhas de louro, 1 dl de vinho branco.",
+        "Coloque no frigorífico coberta com película aderente, durante pelo menos 2 horas.",
+        "Aqueça o forno a 200 graus.",
+        "Corte 2 cebolas aos gomos e coloque no fundo de um tabuleiro de ir ao forno.",
+        "Regue com azeite e junte as bochechas, metade da marinada e leve ao forno ± durante 1 hora e meia.",
+        "No meio da cozedura, retire as bochechas para as virar e ponha mais um pouco de banha e de azeite."
+      ]
+    },
 
     { "id": "tarte-de-amendoa", "nome": "Tarte de amêndoa", "categoria": "sobremesas", "estado": "por-transcrever" },
     { "id": "sogras-e-noras", "nome": "Sogras e noras", "categoria": "sobremesas", "estado": "por-transcrever" },
