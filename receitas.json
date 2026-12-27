@@ -39,7 +39,35 @@
 
     { "id": "sopa", "nome": "Sopa", "categoria": "entradas-sopas", "estado": "por-transcrever" },
     { "id": "sopa-de-peixe", "nome": "Sopa de peixe", "categoria": "entradas-sopas", "estado": "por-transcrever" },
-    { "id": "sopa-de-cacao", "nome": "Sopa de cação", "categoria": "entradas-sopas", "estado": "por-transcrever" },
+    {
+      "id": "sopa-de-cacao",
+      "nome": "Sopa de cação à moda do Alentejo",
+      "categoria": "entradas-sopas",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "", "nome": "postas de cação" },
+        { "qtd": "", "nome": "um pouco de vinagre (para a água) e mais 1 ou 2 colheres de vinagre" },
+        { "qtd": "", "nome": "sal" },
+        { "qtd": "um molho", "nome": "de coentros (só as folhas)" },
+        { "qtd": "3 a 4", "nome": "alhos picados" },
+        { "qtd": "umas colheres", "nome": "de azeite" },
+        { "qtd": "1 colherinha", "nome": "de pimentão doce" },
+        { "qtd": "", "nome": "água bem quente" },
+        { "qtd": "uma ou 2 colheres de sopa", "nome": "de farinha maizena" },
+        { "qtd": "", "nome": "pão duro" }
+      ],
+      "passos": [
+        "Deixa-se dentro de água com um pouco de vinagre.",
+        "Retira-se, limpam-se muito bem com papel toalha e temperam-se as postas com sal.",
+        "No almofariz coloca-se um molho de coentros, (só as folhas) um pouco de sal e 3 a 4 alhos picados. Pisam-se muito bem até obter uma pasta.",
+        "Num tacho põe-se essa pasta com umas colheres de azeite e deixa-se fritar um pouco. Tempera com 1 colherinha de pimentão doce.",
+        "Deita-se água bem quente e logo que ferva põem-se as postas de cação a cozer. Retiram-se.",
+        "Tira-se um pouco de caldo, deixa-se arrefecer um pouco e mistura-se depois uma ou 2 colheres de sopa de farinha maizena e mexe-se bem até desfazer bem a farinha.",
+        "Mistura-se 1 colher ou 2 de vinagre e põe esta mistura no caldo. Deixa ferver para cozer a farinha.",
+        "Torna a pôr dentro do tacho o cação que tinha reservado.",
+        "Sopas de pão duro."
+      ]
+    },
     { "id": "canja-de-galinha", "nome": "Canja de galinha (massa ou arroz)", "categoria": "entradas-sopas", "estado": "por-transcrever" },
 
     {
