@@ -213,6 +213,36 @@
         "Pode perfumar com raspa de lima ou limão ou laranja. Pode mexer com um garfo para soltar os bagos."
       ]
     },
+    {
+      "id": "arroz-para-acompanhamento",
+      "nome": "Arroz para acompanhamento",
+      "categoria": "acompanhamentos",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "", "nome": "cebola picada (ou comprada no supermercado)" },
+        { "qtd": "", "nome": "sal" },
+        { "qtd": "", "nome": "alho picado (congelado, no supermercado)" },
+        { "qtd": "1", "nome": "folha de louro" },
+        { "qtd": "", "nome": "o ingrediente que escolher: cenoura, ervilhas, grelos de couve ou de nabo, feijão verde, espinafres, etc." },
+        { "qtd": "", "nome": "arroz" },
+        { "qtd": "o dobro da quantidade de arroz", "nome": "de água quente" },
+        { "qtd": "um cubo (½ ou menos)", "nome": "de Knorr de galinha (opcional)" }
+      ],
+      "passos": [
+        "Todo o arroz para acompanhamento, quer seja de cenoura, ervilhas, grelos de couve ou de nabo, feijão verde, espinafres, etc, etc, começa sempre por um bom refogado a saber:",
+        "Tacho quente.",
+        "Cebola picada (ou comprada no supermercado).",
+        "Tempera de sal, para ajudar a cebola a largar os seus sucos.",
+        "Espera um pouco e introduz o alho picado (congelado, no supermercado).",
+        "1 folha de louro.",
+        "Deixa refogar mais um pouco e deita o ingrediente que escolheu.",
+        "Espera um pouco para que tudo tome sabor.",
+        "Introduz a água sempre quente. Logo que ferva põe o arroz que varia conforme se gosta mais seco ou mais malandrinho.",
+        "A medida dita normal, como regra fixa é sempre o dobro da quantidade de arroz (1 chávena como medida). Eu como não gosto muito seco ponho sempre mais água do que o indicado por lei.",
+        "Se quiser melhorar o sabor mistura um cubo (½ ou menos) de Knorr de galinha."
+      ],
+      "nota": "Dicas: O alho mete-se sempre depois de ter refogado bem a cebola para que o alho não queime. Duas ou 3 sementes de cardamomo também melhora o gosto do arroz. O arroz coze em cerca de 12 minutos. Assim que se põe o arroz deve ter o tacho tapado. Esqueci-me de dizer que eu uso sempre arroz carolino."
+    },
 
     { "id": "bacalhau-de-natal", "nome": "Bacalhau de Natal", "categoria": "peixe", "estado": "por-transcrever" },
     { "id": "bacalhau-com-salsa", "nome": "Bacalhau com salsa (à moda da Avó Catarina)", "categoria": "peixe", "estado": "por-transcrever" },
