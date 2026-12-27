@@ -411,6 +411,33 @@
         "Na mesma frigideira põe 1 folha de louro, 2 dentes de alho esmagados. Junta-se uns cubos de manteiga, deixe derreter e coloca por cima dos bifes."
       ]
     },
+    {
+      "id": "bitoque-lisboa",
+      "nome": "Bitoque (Lisboa)",
+      "categoria": "carne",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "1", "nome": "bife da vazia" },
+        { "qtd": "um fio", "nome": "de azeite" },
+        { "qtd": "", "nome": "sal e pimenta" },
+        { "qtd": "2", "nome": "dentes de alho esmagados" },
+        { "qtd": "1", "nome": "folha de louro" },
+        { "qtd": "um pouco", "nome": "de vinho branco" },
+        { "qtd": "uma colher", "nome": "de mostarda" },
+        { "qtd": "um pouco (metade)", "nome": "dum cubo Knorr de carne" },
+        { "qtd": "uma quantidade", "nome": "de manteiga" }
+      ],
+      "passos": [
+        "1 bife da vazia – deve aparar-se isto é, tirar as gorduras maiores e ainda com um plástico por cima (para não ferir a carne) bate-se um pouco com a ajuda do martelo (para carnes) para ficar mais fino.",
+        "Ponha ao lume uma frigideira com um fio de azeite. Deixa aquecer bem. (A frigideira não deve ser anti-aderente)",
+        "Tempere o bife com sal e pimenta.",
+        "Frite na frigideira com 2 dentes de alho esmagados e 1 folha de louro. Deixe fritar, sem mexer até criar uma crosta dum lado e do outro.",
+        "Retire o bife e deixe descansar ligeiramente.",
+        "Baixe o lume. Deite um pouco de vinho branco e raspe bem todos os resíduos que a carne deixou.",
+        "Junte uma colher de mostarda e um pouco (metade) dum cubo Knorr de carne. Deixe reduzir um pouco.",
+        "Introduza o bife e junte uma quantidade de manteiga para aveludar o molho."
+      ]
+    },
 
     { "id": "tarte-de-amendoa", "nome": "Tarte de amêndoa", "categoria": "sobremesas", "estado": "por-transcrever" },
     { "id": "sogras-e-noras", "nome": "Sogras e noras", "categoria": "sobremesas", "estado": "por-transcrever" },
