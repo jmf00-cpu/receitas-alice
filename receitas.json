@@ -384,6 +384,34 @@
       "nota": ""
     },
     { "id": "lombo-de-porco-assado-no-forno", "nome": "Lombo de porco assado no forno", "categoria": "carne", "estado": "por-transcrever" },
+    {
+      "id": "lombo-de-porco-assado-com-ananas",
+      "nome": "Lombo de porco assado com ananás",
+      "categoria": "carne",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "1,5 kg ±", "nome": "de lombo de porco" },
+        { "qtd": "", "nome": "sal" },
+        { "qtd": "", "nome": "massa de alho" },
+        { "qtd": "1 colher de sopa ±", "nome": "de massa de pimentão" },
+        { "qtd": "", "nome": "azeite" },
+        { "qtd": "2", "nome": "rodas de ananás" },
+        { "qtd": "1 ou 2 colheres", "nome": "de mel (se quiser)" },
+        { "qtd": "1 copo", "nome": "de vinho branco" },
+        { "qtd": "1 ou 2", "nome": "folhas de louro" },
+        { "qtd": "1 colher de sopa bem cheia", "nome": "de banha de porco" },
+        { "qtd": "um pouquinho", "nome": "de piripiri em pó (para quem gosta)" }
+      ],
+      "passos": [
+        "Tempera-se com sal, massa de alho, 1 colher de sopa ± de massa de pimentão.",
+        "Dispõe-se no meio dum tabuleiro de ir ao forno.",
+        "Rega-se com azeite e dispõem-se por cima 2 rodas de ananás. Põe mais um pouquinho de azeite por cima e (se quiser uma ou 2 colheres de mel).",
+        "Em volta, coloca 1 copo de vinho branco, 1 ou 2 folhas de louro e 1 colher de sopa bem cheia de banha de porco. Vende-se às caixas em qualquer supermercado (é uma excelente gordura para cozinhar carne de porco).",
+        "Vai ao forno, mas sempre a vigiar não vá secando demasiado.",
+        "Usar o teste do garfo para verificar a cozedura ou… um termómetro de culinária.",
+        "(Quem gosta deve usar um pouquinho de piripiri em pó que é mais fácil de aplicar)"
+      ]
+    },
     { "id": "borrego-assado-no-forno", "nome": "Borrego assado no forno", "categoria": "carne", "estado": "por-transcrever" },
     { "id": "entrecosto-barbecue", "nome": "Entrecosto barbecue", "categoria": "carne", "estado": "por-transcrever" },
     { "id": "massas-a-italiana", "nome": "Massas à italiana", "categoria": "carne", "estado": "por-transcrever" },
