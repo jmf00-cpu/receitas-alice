@@ -390,6 +390,27 @@
     { "id": "arroz-de-pato", "nome": "Arroz de pato", "categoria": "carne", "estado": "por-transcrever" },
     { "id": "bolonhesa", "nome": "Bolonhesa", "categoria": "carne", "estado": "por-transcrever" },
     { "id": "magret-de-pato", "nome": "Magret de pato", "categoria": "carne", "estado": "por-transcrever" },
+    {
+      "id": "bife-a-portuguesa",
+      "nome": "Bife à portuguesa",
+      "categoria": "carne",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "", "nome": "fatias de presunto muito fininhas (de boa qualidade)" },
+        { "qtd": "um pouco", "nome": "de óleo ou azeite" },
+        { "qtd": "", "nome": "bife da vazia" },
+        { "qtd": "", "nome": "sal e pimenta" },
+        { "qtd": "1", "nome": "folha de louro" },
+        { "qtd": "2", "nome": "dentes de alho esmagados" },
+        { "qtd": "uns cubos", "nome": "de manteiga" }
+      ],
+      "passos": [
+        "Fritam-se fatias de presunto muito fininhas (de boa qualidade) num pouco de óleo ou azeite. Tem que ficar crocantes.",
+        "Retiram-se. Frita-se o bife da vazia. Temperam-se com sal e pimenta, mesmo dentro da frigideira, mais ou menos 2 minutos de cada lado.",
+        "Retira-se o bife ou os bifes.",
+        "Na mesma frigideira põe 1 folha de louro, 2 dentes de alho esmagados. Junta-se uns cubos de manteiga, deixe derreter e coloca por cima dos bifes."
+      ]
+    },
 
     { "id": "tarte-de-amendoa", "nome": "Tarte de amêndoa", "categoria": "sobremesas", "estado": "por-transcrever" },
     { "id": "sogras-e-noras", "nome": "Sogras e noras", "categoria": "sobremesas", "estado": "por-transcrever" },
