@@ -38,7 +38,39 @@
     },
 
     { "id": "sopa", "nome": "Sopa", "categoria": "entradas-sopas", "estado": "por-transcrever" },
-    { "id": "sopa-de-peixe", "nome": "Sopa de peixe", "categoria": "entradas-sopas", "estado": "por-transcrever" },
+    {
+      "id": "sopa-de-peixe",
+      "nome": "Sopa de peixe",
+      "categoria": "entradas-sopas",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "", "nome": "peixe fresco e de boa qualidade (garoupa ou cherne ou a mistura)" },
+        { "qtd": "", "nome": "sal" },
+        { "qtd": "um ramo", "nome": "de salsa" },
+        { "qtd": "uns grãos", "nome": "de pimenta" },
+        { "qtd": "", "nome": "azeite" },
+        { "qtd": "", "nome": "cebola picada" },
+        { "qtd": "", "nome": "alho" },
+        { "qtd": "um pouquinho", "nome": "de piripiri em pó" },
+        { "qtd": "uma", "nome": "folha de louro" },
+        { "qtd": "", "nome": "água quente (se o caldo for pouco)" },
+        { "qtd": "2 ou 3", "nome": "batatas" },
+        { "qtd": "2", "nome": "cenouras" },
+        { "qtd": "3", "nome": "cebolas" },
+        { "qtd": "metade duma", "nome": "couve flor pequena" },
+        { "qtd": "metade dum", "nome": "nabo pequeno" }
+      ],
+      "passos": [
+        "É indispensável comprar peixe fresco e de boa qualidade como garoupa ou cherne (ou a mistura).",
+        "Cozer o peixe num tacho largo com sal, um ramo de salsa, uns grãos de pimenta. Reserva.",
+        "Num tacho faz um bom refogado com azeite, cebola picada, alho, um pouquinho de piripiri em pó e uma folha de louro.",
+        "Depois de bem refogado, coa-se por um passador o caldo onde se cozeu o peixe.",
+        "Retira o peixe, claro, para limpar de espinhas e peles e lascar. Não desfiar, é melhor ficar com pedaços de peixe.",
+        "No tacho onde está o refogado colocar o caldo já coado. Se o caldo for pouco deve-se acrescentar água, sempre quente, o suficiente para cozer 2 ou 3 batatas, 2 cenouras, 3 cebolas, metade duma couve flor pequena, metade dum nabo pequeno.",
+        "Tempera-se de sal. Logo que estejam cozidos passam-se pela varinha mágica até obter um creme espesso e aveludado.",
+        "Finalmente mistura-se o peixe que já está lascado."
+      ]
+    },
     {
       "id": "sopa-de-cacao",
       "nome": "Sopa de cação à moda do Alentejo",
