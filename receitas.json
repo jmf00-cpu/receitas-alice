@@ -632,6 +632,31 @@
         "Acompanha com batata frita."
       ]
     },
+    {
+      "id": "strogonoff-de-frango",
+      "nome": "Strogonoff de frango à maneira do Sr. António",
+      "categoria": "carne",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "3 ou 4", "nome": "bifes de frango" },
+        { "qtd": "", "nome": "sal e pimenta" },
+        { "qtd": "um pouco", "nome": "de massa de alho" },
+        { "qtd": "um pouco", "nome": "de óleo e margarina ou um pouquinho de banha" },
+        { "qtd": "", "nome": "massa fusilli colorida" },
+        { "qtd": "3 ou 4 colheres de sopa bem cheias", "nome": "de tomate em pasta (bisnaga)" },
+        { "qtd": "3 ou 4 pacotes", "nome": "de natas (do dia)" },
+        { "qtd": "", "nome": "ervas aromáticas para massas" }
+      ],
+      "passos": [
+        "Cortar 3 ou 4 bifes de frango às tirinhas. Temperar com sal, pimenta e um pouco de massa de alho.",
+        "Frita com um pouco de óleo e margarina ou um pouquinho de banha.",
+        "Coze a massa fusilli colorida (cerca de 10 minutos). Deve ficar al dente e reserva.",
+        "Quando a carne estiver frita (o que acontece depressa visto que o frango é rápido) mistura 3 ou 4 colheres de sopa bem cheias de tomate em pasta (bisnaga) e mexe bem até ficar colorida, com uma cor rosada.",
+        "Mistura as massas que (já estão cozidas e escorridas por um passador).",
+        "Finalmente mistura 3 ou 4 pacotes de (natas do dia) é muito importante porque estas natas são frescas e mais líquidas. (A marca Longa Vida) é perfeita.",
+        "Envolva bem e salpique com ervas aromáticas para massas (que se vendem em todos os supermercados)."
+      ]
+    },
 
     { "id": "tarte-de-amendoa", "nome": "Tarte de amêndoa", "categoria": "sobremesas", "estado": "por-transcrever" },
     { "id": "sogras-e-noras", "nome": "Sogras e noras", "categoria": "sobremesas", "estado": "por-transcrever" },
