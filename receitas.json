@@ -516,6 +516,35 @@
         "No meio da cozedura, retire as bochechas para as virar e ponha mais um pouco de banha e de azeite."
       ]
     },
+    {
+      "id": "lombinho-de-porco-com-laranja-e-vinho-do-porto",
+      "nome": "Lombinho de porco com laranja e vinho do Porto",
+      "categoria": "carne",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "1", "nome": "lombinho de porco" },
+        { "qtd": "", "nome": "sal e pimenta (moída na hora)" },
+        { "qtd": "um fio", "nome": "de azeite" },
+        { "qtd": "2 ou 3", "nome": "alhos esmagados (pode ser com casca)" },
+        { "qtd": "1", "nome": "raminho de alecrim" },
+        { "qtd": "uma boa porção (± 2 colheres de sopa)", "nome": "de manteiga, e mais uma colher para o molho" },
+        { "qtd": "1 cálice", "nome": "de vinho do Porto" },
+        { "qtd": "uma colher de chá", "nome": "de mostarda" },
+        { "qtd": "umas gotas (1 colher de chá)", "nome": "de molho inglês" },
+        { "qtd": "o sumo duma boa", "nome": "laranja" },
+        { "qtd": "o sumo duma", "nome": "clementina (se quiser)" }
+      ],
+      "passos": [
+        "Corte um lombinho de porco às fatias grossas (já se vendem em embalagem cortadas) mas eu prefiro o lombinho inteiro, retirar-lhe as gorduras e só depois cortá-lo em fatias grossas. (± 8 pedaços)",
+        "Temperam-se com sal e pimenta (moída na hora).",
+        "Numa frigideira (de preferência aderente) bem quente com um fio de azeite põe os medalhões a selar, até ficarem douradinhos.",
+        "Mistura 2 ou 3 alhos esmagados (pode ser com casca) 1 raminho de alecrim e uma boa porção de manteiga (± 2 colheres de sopa). Vá regando a carne com uma colher para tomar gosto.",
+        "Retire a carne e deixe descansar uns 5 minutos.",
+        "Na mesma frigideira, reduz o lume, deita 1 cálice de vinho do Porto, uma colher de chá de mostarda, umas gotas (1 colher de chá) de molho inglês e o sumo duma boa laranja misturado com o sumo duma clementina (se quiser).",
+        "Põe + uma colher de manteiga, mexe bem, deixa ferver para engrossar o molho e põe por cima dos medalhões de lombinho.",
+        "Acompanha com batata frita."
+      ]
+    },
 
     { "id": "tarte-de-amendoa", "nome": "Tarte de amêndoa", "categoria": "sobremesas", "estado": "por-transcrever" },
     { "id": "sogras-e-noras", "nome": "Sogras e noras", "categoria": "sobremesas", "estado": "por-transcrever" },
