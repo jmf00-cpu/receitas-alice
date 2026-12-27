@@ -191,6 +191,28 @@
       ],
       "nota": ""
     },
+    {
+      "id": "arroz-basmati",
+      "nome": "Arroz basmati",
+      "categoria": "acompanhamentos",
+      "estado": "pronta",
+      "ingredientes": [
+        { "qtd": "", "nome": "arroz basmati" },
+        { "qtd": "3 ou 4 colheres de sopa", "nome": "de azeite" },
+        { "qtd": "", "nome": "sal" },
+        { "qtd": "2", "nome": "sementes de cardamomo" },
+        { "qtd": "1", "nome": "folha de louro" },
+        { "qtd": "2 vezes e meia a medida de arroz", "nome": "de água" },
+        { "qtd": "", "nome": "raspa de lima, limão ou laranja (opcional)" }
+      ],
+      "passos": [
+        "Para cozinhar este arroz tem que lavá-lo muito bem, em 2 ou 3 águas para retirar o amido.",
+        "Num tacho coloca o azeite (3 ou 4 colheres de sopa) sal, 2 sementes de cardamomo e uma folha de louro e o arroz e deixa fritar um pouco envolvendo bem.",
+        "Deita a água, isto é, 2 vezes e meia a medida de arroz. Logo que ferva reduza o lume, tape o tacho e deixa cozer 10 a 12 minutos.",
+        "Desligue o lume e mantenha sempre a tampa ± durante 5 minutos.",
+        "Pode perfumar com raspa de lima ou limão ou laranja. Pode mexer com um garfo para soltar os bagos."
+      ]
+    },
 
     { "id": "bacalhau-de-natal", "nome": "Bacalhau de Natal", "categoria": "peixe", "estado": "por-transcrever" },
     { "id": "bacalhau-com-salsa", "nome": "Bacalhau com salsa (à moda da Avó Catarina)", "categoria": "peixe", "estado": "por-transcrever" },
